@@ -32,9 +32,11 @@ function RouteIcon() {
 export function Layout() {
     const navigate = useNavigate()
     const token = localStorage.getItem('token')
+    const username = localStorage.getItem('username')
 
     const handleLogout = () => {
         localStorage.removeItem('token')
+        localStorage.removeItem('username')
         navigate({ to: '/login' })
     }
 
@@ -54,9 +56,12 @@ export function Layout() {
                     </Link>
                 </nav>
                 {token ? (
-                    <button className="top-bar-auth" onClick={handleLogout}>
-                        Logga ut
-                    </button>
+                    <div className="top-bar-user">
+                        {username && <span className="top-bar-username">{username}</span>}
+                        <button className="top-bar-auth" onClick={handleLogout}>
+                            Logga ut
+                        </button>
+                    </div>
                 ) : (
                     <Link to="/login" className="top-bar-auth">
                         Logga in

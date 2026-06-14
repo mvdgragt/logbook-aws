@@ -29,8 +29,9 @@ function LoginPage() {
         })
 
         if (res.ok) {
-            const { token } = await res.json()
+            const { token, username } = await res.json()
             localStorage.setItem('token', token)
+            localStorage.setItem('username', username)
             navigate({ to: '/cars' })
         } else {
             alert('Fel användarnamn eller lösenord')
