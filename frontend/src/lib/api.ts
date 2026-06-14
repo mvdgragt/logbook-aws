@@ -1,5 +1,4 @@
-const BASE_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api`;
-const getToken = () => localStorage.getItem('token');
+const BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')}/api`;const getToken = () => localStorage.getItem('token');
 
 const authHeaders = () => ({
     'Content-Type': 'application/json',
