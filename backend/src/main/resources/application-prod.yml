@@ -10,3 +10,6 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: false
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
