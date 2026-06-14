@@ -38,17 +38,19 @@ function LoginPage() {
     }
 
     return (
-        <div style={{ maxWidth: '300px', margin: '4rem auto' }}>
+        <div className="auth-page">
             <h2>Logga in</h2>
-            <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <input {...register('username')} placeholder="Användarnamn" />
-                {errors.username && <span style={{ color: 'red' }}>{errors.username.message}</span>}
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="form-fields">
+                    <input {...register('username')} placeholder="Användarnamn" />
+                    {errors.username && <span className="field-error">{errors.username.message}</span>}
 
-                <input type="password" {...register('password')} placeholder="Lösenord" />
-                {errors.password && <span style={{ color: 'red' }}>{errors.password.message}</span>}
+                    <input type="password" {...register('password')} placeholder="Lösenord" />
+                    {errors.password && <span className="field-error">{errors.password.message}</span>}
 
-                <button type="submit">Logga in</button>
-                <a href="/register">Inget konto? Registrera dig</a>
+                    <button type="submit" className="btn btn-primary">Logga in</button>
+                    <a href="/register" className="auth-link">Inget konto? Registrera dig</a>
+                </div>
             </form>
         </div>
     )

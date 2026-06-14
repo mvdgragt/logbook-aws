@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-// import { carApi } from '../lib/api'
 import * as ApiModule from '../lib/api'
 const carApi = ApiModule.carApi
 type CarType = ApiModule.Car
@@ -55,43 +54,42 @@ function CarsPage() {
 
     return (
         <div>
-            <h2>Mina bilar</h2>
+            <h2>Bilar</h2>
 
-            <form onSubmit={handleSubmit(onSubmit)} style={{ marginBottom: '2rem' }}>
+            <div className="form-section">
                 <h3>Lägg till bil</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxWidth: '300px' }}>
-                    <input {...register('make')} placeholder="Märke (t.ex. Volvo)" />
-                    {errors.make && <span style={{ color: 'red' }}>{errors.make.message}</span>}
+                <form onSubmit={handleSubmit(onSubmit)}>
+                    <div className="form-fields">
+                        <input {...register('make')} placeholder="Märke (t.ex. Volvo)" />
+                        {errors.make && <span className="field-error">{errors.make.message}</span>}
 
-                    <input {...register('model')} placeholder="Modell (t.ex. V70)" />
-                    {errors.model && <span style={{ color: 'red' }}>{errors.model.message}</span>}
+                        <input {...register('model')} placeholder="Modell (t.ex. V70)" />
+                        {errors.model && <span className="field-error">{errors.model.message}</span>}
 
-                    <input {...register('licensePlate')} placeholder="Reg.nr (t.ex. ABC123)" />
-                    {errors.licensePlate && <span style={{ color: 'red' }}>{errors.licensePlate.message}</span>}
+                        <input {...register('licensePlate')} placeholder="Reg.nr (t.ex. ABC123)" />
+                        {errors.licensePlate && <span className="field-error">{errors.licensePlate.message}</span>}
 
-                    <button type="submit" disabled={createMutation.isPending}>
-                        {createMutation.isPending ? 'Sparar...' : 'Lägg till bil'}
-                    </button>
-                </div>
-            </form>
+                        <button type="submit" className="btn btn-primary" disabled={createMutation.isPending}>
+                            {createMutation.isPending ? 'Sparar...' : 'Lägg till bil'}
+                        </button>
+                    </div>
+                </form>
+            </div>
 
-            <h3>Bilar ({cars?.length ?? 0})</h3>
+            <p className="section-title">Bilar ({cars?.length ?? 0})</p>
             {cars?.length === 0 && <p>Inga bilar tillagda än.</p>}
-            <ul style={{ listStyle: 'none', padding: 0 }}>
+            <ul className="card-list">
                 {cars?.map((car: CarType) => (
-                    <li key={car.id} style={{
-                        padding: '1rem',
-                        marginBottom: '0.5rem',
-                        backgroundColor: '#f5f5f5',
-                        borderRadius: '8px',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
-                    }}>
-                        <span>{car.make} {car.model} — {car.licensePlate}</span>
+                    <li key={car.id} className="card-item">
+                        <span className="card-item-text">
+                            <strong>{car.make} {car.model}</strong>
+                            <br />
+                            {car.licensePlate}
+                        </span>
                         <button
+                            className="btn-ghost-danger"
                             onClick={() => car.id && deleteMutation.mutate(car.id)}
-                            style={{ color: 'red', background: 'none', border: 'none', cursor: 'pointer' }}
+                            aria-label="Ta bort"
                         >
                             Ta bort
                         </button>

@@ -68,67 +68,64 @@ function TripsPage() {
 
     return (
         <div>
-            <h2>Mina körningar</h2>
+            <h2>Körningar</h2>
 
-            <form onSubmit={handleSubmit(onSubmit)} style={{ marginBottom: '2rem' }}>
+            <div className="form-section">
                 <h3>Logga körning</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxWidth: '300px' }}>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                    <div className="form-fields">
+                        <select {...register('carId', { valueAsNumber: true })}>
+                            <option value="">Välj bil</option>
+                            {cars?.map(car => (
+                                <option key={car.id} value={car.id}>
+                                    {car.make} {car.model} — {car.licensePlate}
+                                </option>
+                            ))}
+                        </select>
+                        {errors.carId && <span className="field-error">{errors.carId.message}</span>}
 
-                    <select {...register('carId', { valueAsNumber: true })}>
-                        <option value="">Välj bil</option>
-                        {cars?.map(car => (
-                            <option key={car.id} value={car.id}>
-                                {car.make} {car.model} — {car.licensePlate}
-                            </option>
-                        ))}
-                    </select>
-                    {errors.carId && <span style={{ color: 'red' }}>{errors.carId.message}</span>}
+                        <input type="date" {...register('date')} />
+                        {errors.date && <span className="field-error">{errors.date.message}</span>}
 
-                    <input type="date" {...register('date')} />
-                    {errors.date && <span style={{ color: 'red' }}>{errors.date.message}</span>}
+                        <input {...register('startLocation')} placeholder="Startplats" />
+                        {errors.startLocation && <span className="field-error">{errors.startLocation.message}</span>}
 
-                    <input {...register('startLocation')} placeholder="Startplats" />
-                    {errors.startLocation && <span style={{ color: 'red' }}>{errors.startLocation.message}</span>}
+                        <input {...register('endLocation')} placeholder="Slutplats" />
+                        {errors.endLocation && <span className="field-error">{errors.endLocation.message}</span>}
 
-                    <input {...register('endLocation')} placeholder="Slutplats" />
-                    {errors.endLocation && <span style={{ color: 'red' }}>{errors.endLocation.message}</span>}
+                        <input
+                            type="number"
+                            step="0.1"
+                            {...register('distance', { valueAsNumber: true })}
+                            placeholder="Avstånd (km)"
+                        />
+                        {errors.distance && <span className="field-error">{errors.distance.message}</span>}
 
-                    <input
-                        type="number"
-                        step="0.1"
-                        {...register('distance', { valueAsNumber: true })}
-                        placeholder="Avstånd (km)"
-                    />
-                    {errors.distance && <span style={{ color: 'red' }}>{errors.distance.message}</span>}
+                        <input {...register('purpose')} placeholder="Ändamål (valfritt)" />
 
-                    <input {...register('purpose')} placeholder="Ändamål (valfritt)" />
+                        <button type="submit" className="btn btn-primary" disabled={createMutation.isPending}>
+                            {createMutation.isPending ? 'Sparar...' : 'Logga körning'}
+                        </button>
+                    </div>
+                </form>
+            </div>
 
-                    <button type="submit" disabled={createMutation.isPending}>
-                        {createMutation.isPending ? 'Sparar...' : 'Logga körning'}
-                    </button>
-                </div>
-            </form>
-
-            <h3>Körningar ({trips?.length ?? 0})</h3>
+            <p className="section-title">Körningar ({trips?.length ?? 0})</p>
             {trips?.length === 0 && <p>Inga körningar loggade än.</p>}
-            <ul style={{ listStyle: 'none', padding: 0 }}>
+            <ul className="card-list">
                 {trips?.map((trip: Trip) => (
-                    <li key={trip.id} style={{
-                        padding: '1rem',
-                        marginBottom: '0.5rem',
-                        backgroundColor: '#f5f5f5',
-                        borderRadius: '8px',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
-                    }}>
-            <span>
-              {trip.date} — {trip.startLocation} → {trip.endLocation} ({trip.distance} km)
-                {trip.purpose && ` — ${trip.purpose}`}
-            </span>
+                    <li key={trip.id} className="card-item">
+                        <span className="card-item-text">
+                            <strong>{trip.date}</strong>
+                            <br />
+                            {trip.startLocation} → {trip.endLocation}
+                            <br />
+                            {trip.distance} km{trip.purpose && ` — ${trip.purpose}`}
+                        </span>
                         <button
+                            className="btn-ghost-danger"
                             onClick={() => trip.id && deleteMutation.mutate(trip.id)}
-                            style={{ color: 'red', background: 'none', border: 'none', cursor: 'pointer' }}
+                            aria-label="Ta bort"
                         >
                             Ta bort
                         </button>

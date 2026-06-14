@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 const registerSchema = z.object({
     username: z.string().min(1, 'Användarnamn är obligatoriskt'),
-    email: z.string().email('Ogiltig e-postadress'),
+    email: z.email({ message: 'Ogiltig e-postadress' }),
     password: z.string().min(6, 'Lösenord måste vara minst 6 tecken'),
 })
 
@@ -39,20 +39,22 @@ function RegisterPage() {
     }
 
     return (
-        <div style={{ maxWidth: '300px', margin: '4rem auto' }}>
+        <div className="auth-page">
             <h2>Registrera dig</h2>
-            <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <input {...register('username')} placeholder="Användarnamn" />
-                {errors.username && <span style={{ color: 'red' }}>{errors.username.message}</span>}
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="form-fields">
+                    <input {...register('username')} placeholder="Användarnamn" />
+                    {errors.username && <span className="field-error">{errors.username.message}</span>}
 
-                <input type="email" {...register('email')} placeholder="E-post" />
-                {errors.email && <span style={{ color: 'red' }}>{errors.email.message}</span>}
+                    <input type="email" {...register('email')} placeholder="E-post" />
+                    {errors.email && <span className="field-error">{errors.email.message}</span>}
 
-                <input type="password" {...register('password')} placeholder="Lösenord (minst 6 tecken)" />
-                {errors.password && <span style={{ color: 'red' }}>{errors.password.message}</span>}
+                    <input type="password" {...register('password')} placeholder="Lösenord (minst 6 tecken)" />
+                    {errors.password && <span className="field-error">{errors.password.message}</span>}
 
-                <button type="submit">Registrera</button>
-                <a href="/login">Har du redan ett konto? Logga in</a>
+                    <button type="submit" className="btn btn-primary">Registrera</button>
+                    <a href="/login" className="auth-link">Har du redan ett konto? Logga in</a>
+                </div>
             </form>
         </div>
     )
